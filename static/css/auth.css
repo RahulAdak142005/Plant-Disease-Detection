@@ -1,0 +1,92 @@
+/* =========================
+   LOGIN & REGISTER PAGE
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url("../images/plant1.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    overflow:hidden;
+}
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.35);
+}
+/* Glass Card */
+.auth-box{
+    position:relative;
+    width:430px;
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(18px);
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 8px 40px rgba(0,0,0,.35);
+    z-index:1;
+}
+.auth-box h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    font-size:34px;
+}
+.auth-box label{
+    display:block;
+    color:white;
+    margin-top:18px;
+    margin-bottom:8px;
+    font-weight:600;
+}
+.auth-box input{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:rgba(255,255,255,.85);
+    font-size:16px;
+}
+.auth-box input:focus{
+    box-shadow:0 0 10px #4CAF50;
+}
+.auth-box button{
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#2e7d32;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+.auth-box button:hover{
+    background:#1b5e20;
+}
+.auth-box p{
+    margin-top:25px;
+    text-align:center;
+    color:white;
+}
+.auth-box a{
+    color:#FFD54F;
+    text-decoration:none;
+    font-weight:bold;
+}
+.auth-box a:hover{
+    text-decoration:underline;
+}

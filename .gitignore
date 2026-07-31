@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# VS Code
+.vscode/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Upload folders
+uploads/
+static/uploads/
+static/profile/
+
+# AI Models
+*.h5
+*.keras
+*.tflite
+*.pt
+*.pth
+*.pb
+
+# Dataset folders
+train/
+test/
+valid/
+dataset/
+datasets/
+data/
+*.csv
+*.zip
+*.rar
+*.7z
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Models
+static/models/
+*.pkl
+*.keras
+*.h5
+*.joblib

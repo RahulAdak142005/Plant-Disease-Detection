@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="result-container">
+        <h1>Prediction Result</h1>
+        <div class="result-grid">
+        <div class="left-result">
+            <img src="{{ url_for('static', filename='uploads/' + image) }}"
+                class="result-image">
+        </div>
+        <div class="right-result">
+            <h2>{{ crop }}</h2>
+            <h3>{{ disease }}</h3>
+            <p><b>Confidence:</b> {{ confidence }}%</p>
+            <div class="severity-box">
+                <h3>Disease Severity</h3>
+                <h2 class="severity {{ severity.level|lower }}">
+                    {{ severity.level }}
+                </h2>
+                    {{ severity.level }}
+                </h2>
+                <p>{{ severity.message }}</p>
+            </div>
+            <div class="progress">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <script>
+                document.getElementById("progressBar").style.width = "{{ confidence }}%";
+            </script>
+            <br>
+            <div class="info-box">
+                <h3>🌍 Soil Type</h3>
+                <p>{{ soil }}</p>
+            </div>
+            <div class="info-box">
+                <h3>🧪 Fertilizer</h3>
+                <p>{{ fertilizer }}</p>
+            </div>
+            <!-- AI Recommendation Starts Here -->
+            <hr>
+            <div class="recommendation-box">
+                <h2>🌿 AI Recommendation</h2>
+                <p><strong>Disease:</strong> {{ disease }}</p>
+                <h3>🧪 Recommended Treatment</h3>
+                <p>{{ recommendation.treatment }}</p>
+                <h3>💊 Suggested Pesticide</h3>
+                <p>{{ recommendation.pesticide }}</p>
+                <h3>💧 Prevention</h3>
+                <ul>
+                    {% for item in recommendation.prevention %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                <h3>📅 Follow-up</h3>
+                <p>{{ recommendation.follow_up }}</p>
+            </div>
+            <!-- AI Recommendation Ends Here -->
+        </div>
+    </div>
+        <hr>
+        <h2>Weather Information</h2>
+        <div class="weather-grid">
+            <div class="weather-card">
+                <h3>🌡 Temperature</h3>
+                <p>{{ weather.temperature }} °C</p>
+            </div>
+            <div class="weather-card">
+                <h3>💧 Humidity</h3>
+                <p>{{ weather.humidity }}%</p>
+            </div>
+            <div class="weather-card">
+                <h3>🌧 Rainfall</h3>
+                <p>{{ weather.rainfall }} mm</p>
+            </div>
+        </div>
+        <hr>
+        <h2>Disease Information</h2>
+        <div class="info-box">
+            <h3>Cause</h3>
+            <p>{{ recommendation.cause }}</p>
+        </div>
+        <div class="info-box">
+            <h3>Weather Condition</h3>
+            <p>{{ recommendation.weather }}</p>
+        </div>
+        <div class="info-box">
+            <h3>Prevention</h3>
+            <ul>
+            {% for item in recommendation.prevention %}
+            <li>{{ item }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+        <div class="info-box">
+            <h3>Treatment</h3>
+            <p>{{ recommendation.treatment }}</p>
+        </div>
+        <br>
+        <a href="/" class="home-btn">
+            ⬅ Back to Home
+        </a>
+    </div>
+    <br>
+    <a href="{{ url_for('download_file', filename=pdf_file.split('/')[-1]) }}" class="download-btn">
+        📄 Download PDF Report
+    </a>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>

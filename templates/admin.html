@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1 align="center">Admin Dashboard</h1>
+    <a href="/" class="home-btn">Back to Home</a>
+    <div class="cards">
+        <div class="card">
+            <h2>{{ total_users }}</h2>
+            <p>Registered Users</p>
+        </div>
+        <div class="card">
+            <h2>{{ total_predictions }}</h2>
+            <p>Total Predictions</p>
+        </div>
+    </div>
+    <hr>
+    <div class="search-card">
+        <h2>🔍 Search User</h2>
+
+        <form action="/admin" method="GET" class="search-form">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by Name or Email">
+
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+        </form>
+    </div>
+    <br>
+    <h2>Users</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user[0] }}</td>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+            <td>
+                <a href="/delete_user/{{ user[0] }}"
+                onclick="return confirm('Delete this user?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br><br>
+    <div class="search-card">
+        <h2>🌱 Search Prediction</h2>
+        <form action="/prediction-search" method="GET" class="search-form">
+            <input
+                type="text"
+                name="keyword"
+                placeholder="Search Crop or Disease">
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+        </form>
+    </div>
+    <br>
+    <h2>Predictions</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Crop</th>
+            <th>Disease</th>
+            <th>Confidence</th>
+            <th>Action</th>
+        </tr>
+        {% for row in predictions %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ "%.2f"|format(row[4]) }}%</td>
+            <td>
+            <a href="/delete_prediction/{{ row[0] }}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Dashboard</h1>
+    <div class="dashboard-cards">
+        <div class="card">
+            <h2>{{ total_predictions }}</h2>
+            <p>Total Predictions</p>
+        </div>
+        <div class="card healthy">
+            <h2>{{ healthy }}</h2>
+            <p>Healthy Plants</p>
+        </div>
+        <div class="card diseased">
+            <h2>{{ diseased }}</h2>
+            <p>Diseased Plants</p>
+        </div>
+    </div>
+    <h2>Disease Statistics</h2>
+    <div style="width:900px;max-width:100%;margin:auto;">
+        <canvas id="diseaseChart"></canvas>
+    </div>
+    <br><br>
+    <h2>Healthy vs Diseased</h2>
+    <div style="width:500px;max-width:100%;margin:auto;">
+        <canvas id="pieChart"></canvas>
+    </div>
+    <br>
+    <a href="/export-excel"
+    class="download-btn">
+    📥 Download Excel Report
+    </a>
+    <br><br>
+    <div class="top-actions">
+        <form action="/prediction-search" method="GET" class="action-box">
+            <input
+                type="text"
+                name="keyword"
+                class="search-box"
+                placeholder="Search Crop or Disease">
+            <button class="search-btn">
+                🔍 Search
+            </button>
+        </form>
+        <form action="/filter-date" method="GET" class="action-box">
+            <input
+                type="date"
+                name="date">
+            <button class="search-btn">
+                📅 Filter
+            </button>
+        </form>
+    </div>
+    <br>
+    <h2>Recent Predictions</h2>
+    <table class="prediction-table">
+        <tr>
+            <th>Date</th>
+            <th>Crop</th>
+            <th>Disease</th>
+            <th>Confidence</th>
+        </tr>
+        {% for row in predictions %}
+        <tr>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ "%.2f"|format(row[5]) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/" class="home-btn">Back to Home</a>
+</div>
+<script>
+    const ctx = document.getElementById('diseaseChart');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: JSON.parse('{{ labels|tojson }}'),
+            datasets: [{
+                label: 'Disease Count',
+                data: JSON.parse('{{ values|tojson }}')
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+    const healthy = Number('{{ healthy }}');
+    const diseased = Number('{{ diseased }}');
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Healthy', 'Diseased'],
+            datasets: [{
+                data: [healthy, diseased],
+                backgroundColor: [
+                    '#4CAF50',
+                    '#F44336'
+                ]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>

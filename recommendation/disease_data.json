@@ -1,0 +1,522 @@
+{
+    "Apple___Apple_scab": {
+        "fertilizer": "Recommended fertilizer for Apple",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Apple___Black_rot": {
+        "fertilizer": "Recommended fertilizer for Apple",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Apple___Cedar_apple_rust": {
+        "fertilizer": "Recommended fertilizer for Apple",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Apple___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Blueberry___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+        "fertilizer": "Recommended fertilizer for Cherry_(including_sour)",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Cherry_(including_sour)___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+        "fertilizer": "Recommended fertilizer for Corn_(maize)",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Corn_(maize)___Common_rust_": {
+        "fertilizer": "Recommended fertilizer for Corn_(maize)",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+        "fertilizer": "Recommended fertilizer for Corn_(maize)",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Corn_(maize)___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Grape___Black_rot": {
+        "fertilizer": "Recommended fertilizer for Grape",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Grape___Esca_(Black_Measles)": {
+        "fertilizer": "Recommended fertilizer for Grape",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+        "fertilizer": "Recommended fertilizer for Grape",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Grape___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+        "fertilizer": "Recommended fertilizer for Orange",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Peach___Bacterial_spot": {
+        "fertilizer": "Recommended fertilizer for Peach",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Peach___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Pepper,_bell___Bacterial_spot": {
+        "fertilizer": "Recommended fertilizer for Pepper,_bell",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Pepper,_bell___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Potato___Early_blight": {
+        "fertilizer": "Recommended fertilizer for Potato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Potato___Late_blight": {
+        "fertilizer": "Recommended fertilizer for Potato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Potato___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Raspberry___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Soybean___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Squash___Powdery_mildew": {
+        "fertilizer": "Recommended fertilizer for Squash",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Strawberry___Leaf_scorch": {
+        "fertilizer": "Recommended fertilizer for Strawberry",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Strawberry___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    },
+    "Tomato___Bacterial_spot": {
+        "fertilizer": "Recommended fertilizer for Tomato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Tomato___Early_blight": {
+        "fertilizer": "Recommended fertilizer for Tomato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Tomato___Late_blight": {
+        "fertilizer": "Recommended fertilizer for Tomato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Tomato___Leaf_Mold": {
+        "fertilizer": "Recommended fertilizer for Tomato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Tomato___Septoria_leaf_spot": {
+        "fertilizer": "Recommended fertilizer for Tomato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+        "fertilizer": "Recommended fertilizer for Tomato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Tomato___Target_Spot": {
+        "fertilizer": "Recommended fertilizer for Tomato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+        "fertilizer": "Recommended fertilizer for Tomato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Tomato___Tomato_mosaic_virus": {
+        "fertilizer": "Recommended fertilizer for Tomato",
+        "soil": "Loamy Soil",
+        "cause": "Disease detected on the crop.",
+        "weather": "High humidity and unsuitable weather may favor disease development.",
+        "prevention": [
+            "Remove infected leaves.",
+            "Improve air circulation.",
+            "Avoid overwatering.",
+            "Use certified seeds.",
+            "Monitor plants regularly."
+        ],
+        "treatment": "Apply the recommended fungicide or pesticide according to agricultural guidelines."
+    },
+    "Tomato___healthy": {
+        "fertilizer": "Balanced NPK",
+        "soil": "Loamy Soil",
+        "cause": "Healthy plant. No disease detected.",
+        "weather": "Suitable growing conditions.",
+        "prevention": [
+            "Water regularly",
+            "Maintain field hygiene",
+            "Apply balanced fertilizer",
+            "Monitor the crop regularly"
+        ],
+        "treatment": "No treatment required."
+    }
+}
