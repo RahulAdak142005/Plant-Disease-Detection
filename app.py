@@ -270,34 +270,45 @@ def search_predictions_route():
 
 @app.route("/filter-date")
 def filter_date():
-    if "user_id" not in session:
-        return redirect("/login")
     selected_date = request.args.get("date")
-    predictions = get_user_predictions(session["user_id"])
-    if selected_date:
-        predictions = [
-            row for row in predictions
-            if str(row[2]).startswith(selected_date)
-        ]
-    healthy = 0
-    diseased = 0
-    disease_list = []
-    for row in predictions:
-        disease = row[4]
-        disease_list.append(disease)
-        if "healthy" in disease.lower():
-            healthy += 1
-        else:
-            diseased += 1
-    counter = Counter(disease_list)
+    conn = sqlite3.connect("disease.db")
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT *
+        FROM predictions
+        WHERE DATE(date) = DATE(?)
+        ORDER BY id DESC
+    """, (selected_date,))
+    predictions = cursor.fetchall()
+    # Other dashboard values
+    cursor.execute("SELECT COUNT(*) FROM users")
+    total_users = cursor.fetchone()[0]
+    cursor.execute("SELECT COUNT(*) FROM predictions")
+    total_predictions = cursor.fetchone()[0]
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM predictions
+        WHERE LOWER(disease) LIKE '%healthy%'
+    """)
+    healthy_count = cursor.fetchone()[0]
+    diseased_count = total_predictions - healthy_count
+    cursor.execute("""
+        SELECT disease, COUNT(*)
+        FROM predictions
+        GROUP BY disease
+        ORDER BY COUNT(*) DESC
+    """)
+    disease_stats = cursor.fetchall()
+    conn.close()
     return render_template(
         "dashboard.html",
+        total_users=total_users,
+        total_predictions=total_predictions,
+        healthy_count=healthy_count,
+        diseased_count=diseased_count,
+        disease_stats=disease_stats,
         predictions=predictions,
-        total_predictions=len(predictions),
-        healthy=healthy,
-        diseased=diseased,
-        labels=list(counter.keys()),
-        values=list(counter.values())
+        selected_date=selected_date
     )
 
 @app.route("/dashboard")

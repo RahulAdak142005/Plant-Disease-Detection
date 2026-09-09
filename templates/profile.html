@@ -1,87 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-<title>My Profile</title>
-<link rel="stylesheet"
-href="{{ url_for('static', filename='css/style.css') }}">
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
-    <div class="profile-page">
-        <div class="profile-card">
-            <h1>My Profile</h1>
-            <div class="profile-image-area">
+
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <!-- Profile Heading -->
+        <h1>My Profile</h1>
+
+        <div class="profile-image-area">
+
+            {% if user[4] %}
+
                 <img
                     src="{{ url_for('static', filename='profile/' + user[4]) }}"
                     class="profile-image">
-                <label for="profileUpload" class="camera-btn">
-                    <i class="fa-solid fa-camera"></i>
-                </label>
-                <input
-                    id="profileUpload"
-                    type="file"
-                    name="profile_image"
-                    hidden>
-            </div>
-            {% if user[4] == "default.png" %}
-            <p class="upload-text">
-                📷 Upload Profile Picture
-            </p>
+
             {% else %}
-            <p class="upload-text">
-                ✏️ Edit Profile Picture
-            </p>
+
+                <img
+                    src="{{ url_for('static', filename='profile/default.png') }}"
+                    class="profile-image">
+
             {% endif %}
-            <h2>{{ user[1] }}</h2>
-            <p>{{ user[2] }}</p>
-            {% if user[5] == 1 %}
-            <span class="admin-badge">
-            🛡 Administrator
-            </span>
-            {% else %}
-            <span class="user-badge">
-            👤 User
-            </span>
-            {% endif %}
-            <div class="profile-stats">
-            <div class="stat-card">
-            <h2>{{ total_predictions }}</h2>
-            <p>Predictions</p>
-            </div>
-            <div class="stat-card healthy-card">
-            <h2>{{ healthy }}</h2>
-            <p>Healthy</p>
-            </div>
-            <div class="stat-card disease-card">
-            <h2>{{ diseased }}</h2>
-            <p>Diseased</p>
-            </div>
-            </div>
-            <label>Name</label>
-            <input
-            type="text"
-            name="name"
-            value="{{ user[1] }}">
-            <label>Email</label>
-            <input
-            type="email"
-            value="{{ user[2] }}"
-            readonly>
-            <button type="submit">
-            <i class="fa-solid fa-floppy-disk"></i>
-            Update Profile
-            </button>
-            </form>
-            <a href="/"
-            class="home-btn">
-                <i class="fa-solid fa-house"></i>
-                Back Home
-            </a>
+
+
+            <!-- Camera Button -->
+            <label for="profile_image" class="camera-btn">
+                📷
+            </label>
+
         </div>
+
+        <form
+            action="/update-profile"
+            method="POST"
+            enctype="multipart/form-data">
+
+
+            <!-- Hidden File Input -->
+            <input
+                type="file"
+                name="profile_image"
+                id="profile_image"
+                accept="image/*"
+                style="display:none;">
+
+
+           
+            <div class="profile-user-info">
+
+                <!-- Name -->
+                <h2>{{ user[1] }}</h2>
+
+                <!-- Email -->
+                <p>{{ user[2] }}</p>
+
+
+                <!-- User / Admin Badge -->
+                {% if user[5] == 'admin' %}
+
+                    <span class="admin-badge">
+                        🛡 Administrator
+                    </span>
+
+                {% else %}
+
+                    <span class="user-badge">
+                        👤 User
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="profile-stats">
+
+                <!-- Predictions -->
+                <div class="profile-stat predictions">
+
+                    <h3>📊 Predictions</h3>
+
+                    <div class="stat-number">
+                        {{ total_predictions }}
+                    </div>
+
+                    <p>Total Predictions</p>
+
+                </div>
+
+
+                <!-- Healthy -->
+                <div class="profile-stat healthy">
+
+                    <h3>🌿 Healthy</h3>
+
+                    <div class="stat-number">
+                        {{ healthy_count }}
+                    </div>
+
+                    <p>Healthy Plants</p>
+
+                </div>
+
+
+                <!-- Diseased -->
+                <div class="profile-stat diseased">
+
+                    <h3>🌱 Diseased</h3>
+
+                    <div class="stat-number">
+                        {{ diseased_count }}
+                    </div>
+
+                    <p>Diseased Plants</p>
+
+                </div>
+
+            </div>
+
+
+            <label for="name">
+                Name
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ user[1] }}"
+                required>
+
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ user[2] }}"
+                readonly>
+
+
+            <button type="submit">
+                💾 Update Profile
+            </button>
+
+        </form>
+
+        <a href="/" class="back-btn">
+            🏠 Back Home
+        </a>
+
     </div>
+
+</div>
+
 </body>
 </html>

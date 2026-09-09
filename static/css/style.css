@@ -683,205 +683,332 @@ Result Page
     width:100%;
 }
 
-/*==========================
-PROFILE PAGE
-==========================*/
-.profile-page{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:40px;
-    background:linear-gradient(135deg,#e8f5e9,#f8fff8);
+/* ==========================================
+   PROFILE PAGE
+========================================== */
+.profile-page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: linear-gradient(
+        135deg,
+        #e8f5e9,
+        #f8fff8
+    );
 }
 
-.profile-card{
-    width:650px;
-    background:rgba(255,255,255,.95);
-    padding:40px;
-    border-radius:25px;
-    box-shadow:0 15px 40px rgba(0,0,0,.15);
-    text-align:center;
+/* Profile Card */
+.profile-card {
+    width: 650px;
+    max-width: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    margin: auto;
 }
 
-.profile-card h1{
-    margin-bottom:30px;
-    color:#2e7d32;
-    font-size:35px;
+
+/* Heading */
+.profile-card h1 {
+    margin-bottom: 30px;
+    color: #2e7d32;
+    font-size: 35px;
 }
 
-.profile-image-area{
-    position:relative;
-    width:180px;
-    margin:auto;
+
+/* ==========================================
+   PROFILE IMAGE
+========================================== */
+.profile-image-area {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 10px;
+}
+.profile-image {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid #2e7d32;
+    transition: 0.3s;
+}
+.profile-image:hover {
+    transform: scale(1.05);
+}
+/* Camera button */
+.camera-btn {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+    width: 48px;
+    height: 48px;
+    background: #2e7d32;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.25);
+    transition: 0.3s;
 }
 
-.profile-image{
-    width:180px;
-    height:180px;
-    border-radius:50%;
-    object-fit:cover;
-    border:6px solid #2e7d32;
-    transition:.4s;
+.camera-btn:hover {
+    background: #1b5e20;
+    transform: scale(1.1);
 }
 
-.profile-image:hover{
-    transform:scale(1.05);
+/* Upload / Edit text */
+.upload-text {
+    display: block;
+    margin: 10px auto 20px;
+    color: #2e7d32;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+}
+.upload-text:hover {
+    text-decoration: underline;
 }
 
-.camera-btn{
-    position:absolute;
-    bottom:10px;
-    right:5px;
-    width:50px;
-    height:50px;
-    background:#2e7d32;
-    border-radius:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    cursor:pointer;
-    color:white;
-    font-size:22px;
-    box-shadow:0 5px 15px rgba(0,0,0,.3);
+/* ==========================================
+   USER INFORMATION
+========================================== */
+.profile-card h2 {
+    margin-top: 10px;
+    color: #222;
 }
 
-.profile-card h2{
-    margin-top:20px;
+
+.profile-card > p {
+    color: #666;
+    margin-top: 5px;
+    margin-bottom: 15px;
 }
 
-.profile-card p{
-    color:#666;
-    margin-bottom:15px;
+/* ==========================================
+   BADGE
+========================================== */
+.admin-badge,
+.user-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+.admin-badge {
+    background: #28a745;
+    color: white;
+}
+.user-badge {
+    background: #2196f3;
+    color: white;
 }
 
-.admin-badge{
-    display:inline-block;
-    background:#28a745;
-    color:white;
-    padding:8px 20px;
-    border-radius:30px;
-    margin-bottom:30px;
-    font-weight:bold;
+/* =================================
+   PROFILE STATISTICS
+   Predictions / Healthy / Diseased
+   ================================= */
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 35px 0;
 }
 
-.user-badge{
-    display:inline-block;
-    background:#2196f3;
-    color:white;
-    padding:8px 20px;
-    border-radius:30px;
-    margin-bottom:30px;
-    font-weight:bold;
+.profile-stat {
+    padding: 22px 15px;
+    text-align: center;
+
+    border-radius: 15px;
+    border: 1px solid #dcebdc;
+
+    background: #f7fcf7;
+
+    box-shadow: 0 4px 12px rgba(0, 80, 0, 0.06);
+
+    transition: 0.2s ease;
 }
 
-.profile-stats{
-    display:flex;
-    justify-content:space-between;
-    gap:20px;
-    margin-bottom:30px;
+.profile-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 80, 0, 0.10);
 }
 
-.stat-card{
-    flex:1;
-    padding:20px;
-    border-radius:15px;
-    background:white;
-    box-shadow:0 5px 20px rgba(0,0,0,.12);
+
+/* Predictions */
+.profile-stat.predictions {
+    background: #f3f8ff;
+    border-color: #d9e7f7;
 }
 
-.stat-card h2{
-    color:#2e7d32;
-    font-size:36px;
+.profile-stat.predictions h3 {
+    color: #3974a8;
 }
 
-.healthy-card{
-    background:#d4edda;
+
+/* Healthy */
+.profile-stat.healthy {
+    background: #f1faf2;
+    border-color: #d5ead7;
 }
 
-.disease-card{
-    background:#f8d7da;
+.profile-stat.healthy h3 {
+    color: #31813b;
 }
 
-.profile-card label{
-    display:block;
-    text-align:left;
-    margin-top:20px;
-    margin-bottom:8px;
-    font-weight:600;
+
+/* Diseased */
+.profile-stat.diseased {
+    background: #fff5f3;
+    border-color: #f0d9d5;
 }
 
-.profile-card input[type=text],
-.profile-card input[type=email]{
-    width:100%;
-    padding:15px;
-    border:1px solid #ccc;
-    border-radius:12px;
-    font-size:16px;
+.profile-stat.diseased h3 {
+    color: #c75b4c;
 }
 
-.profile-card button{
-    margin-top:30px;
-    width:100%;
-    padding:15px;
-    background:#2e7d32;
-    border:none;
-    color:white;
-    font-size:18px;
-    font-weight:bold;
-    border-radius:12px;
-    cursor:pointer;
-    transition:.3s;
+
+/* Numbers */
+.profile-stat .stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 8px 0;
 }
 
-.profile-card button:hover{
-    background:#1b5e20;
-    transform:translateY(-3px);
+
+/* Labels */
+.profile-stat p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
 }
 
-.upload-text{
-    margin-top:15px;
-    color:#2e7d32;
-    font-size:17px;
-    font-weight:600;
-    text-align:center;
-    cursor:pointer;
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .profile-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
 }
 
-.chatbot-container{
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    margin-top:60px;
+/* ==========================================
+   FORM
+========================================== */
+.profile-card form {
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    text-align: left;
 }
 
-.chatbot-card{
-    width:700px;
-    max-width:95%;
-    background:#fff;
-    border-radius:20px;
-    padding:35px;
-    box-shadow:0 10px 30px rgba(0,0,0,.12);
+.profile-card label:not(.camera-btn):not(.upload-text) {
+    display: block;
+    text-align: left;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
 }
 
-.back-btn{
-    display:block;
-    width:220px;
-    margin:30px auto 0;
-    padding:14px;
-    background:#2e7d32;
-    color:#fff;
-    text-decoration:none;
-    text-align:center;
-    border-radius:10px;
-    font-weight:600;
-    transition:0.3s;
+.profile-card input[type="text"],
+.profile-card input[type="email"] {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
 }
 
-.back-btn:hover{
-    background:#1b5e20;
-    transform:translateY(-2px);
+
+.profile-card input[type="text"]:focus {
+    border-color: #2e7d32;
+    box-shadow:
+        0 0 8px rgba(46, 125, 50, 0.2);
+}
+
+
+/* Update button */
+.profile-card button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+    background: #2e7d32;
+    border: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+.profile-card button:hover {
+    background: #1b5e20;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   BACK HOME
+========================================== */
+.back-btn {
+    display: block;
+    width: 220px;
+    margin: 25px auto 0;
+    padding: 14px;
+    background: #2e7d32;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #1b5e20;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+@media (max-width: 700px) {
+    .profile-page {
+        padding: 30px 15px;
+    }
+    .profile-card {
+        width: 100%;
+        padding: 25px 20px;
+    }
+    .profile-card h1 {
+        font-size: 28px;
+    }
+    .profile-stats {
+        flex-direction: column;
+    }
+    .stat-card {
+        width: 100%;
+    }
 }
 
 /* ===========================
@@ -1007,4 +1134,1191 @@ table tr:nth-child(even){
 
 table tr:hover{
     background:#eef8ee;
+}
+
+
+/* ---------- Dashboard Main Container ---------- */
+.container {
+    width: 95%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 25px 20px 40px;
+    box-sizing: border-box;
+}
+/* ---------- Dashboard Header ---------- */
+.container > h1 {
+    margin: 0 0 5px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.container > p {
+    margin: 0 0 22px;
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   TOP STATISTICS CARDS
+   ========================================================= */
+
+.stats-grid,
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.stat-card,
+.dashboard-stat-card {
+    width: 100%;
+    min-height: 105px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.stat-card h3,
+.dashboard-stat-card h3 {
+    margin: 0 0 5px;
+    font-size: 13px;
+    color: #777;
+    font-weight: 600;
+}
+
+.stat-card .value,
+.dashboard-stat-card .value {
+    font-size: 25px;
+    font-weight: 700;
+    color: #222;
+}
+
+.stat-card p,
+.dashboard-stat-card p {
+    margin: 3px 0 0;
+    font-size: 11px;
+    color: #888;
+}
+
+
+/* ---------- Statistic Icons ---------- */
+
+.stat-icon,
+.dashboard-stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: #e8f5e9;
+}
+
+
+.dashboard-charts {
+    display: grid;
+    grid-template-columns: 1.6fr 1.2fr 0.8fr;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+    align-items: stretch;
+}
+
+
+/* ---------- General Dashboard Card ---------- */
+
+.chart-card,
+.dashboard-card,
+.date-filter-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    padding: 18px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+
+/* ---------- Card Header ---------- */
+
+.chart-card h2,
+.dashboard-card h2,
+.date-filter-card h2 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.chart-card > p,
+.dashboard-card > p,
+.date-filter-card > p {
+    margin: 0 0 15px;
+    font-size: 11px;
+    color: #888;
+}
+
+
+/* =========================================================
+   DISEASE STATISTICS CHART
+   ========================================================= */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* =========================================================
+   HEALTHY VS DISEASED
+   ========================================================= */
+
+.health-status {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.health-item {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.health-item.healthy {
+    background: #edf8ee;
+}
+
+.health-item.diseased {
+    background: #fff0f0;
+}
+
+.health-item span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.health-item strong {
+    font-size: 13px;
+}
+
+.healthy {
+    color: #2e7d32;
+}
+
+.diseased {
+    color: #e53935;
+}
+
+
+/* =========================================================
+   DATE FILTER
+   ========================================================= */
+
+.date-filter-card {
+    min-width: 0;
+}
+
+.date-filter-card label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+}
+
+
+/* ---------- Large Calendar Input ---------- */
+
+.date-filter-card input[type="date"],
+input[type="date"] {
+    width: 100%;
+    height: 50px;
+    padding: 10px 13px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #333;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    cursor: pointer;
+    outline: none;
+}
+
+
+/* Focus effect */
+
+.date-filter-card input[type="date"]:focus,
+input[type="date"]:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+
+/* Calendar icon */
+
+.date-filter-card input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    padding: 3px;
+}
+
+
+/* ---------- Filter Buttons ---------- */
+
+.date-filter-card button {
+    width: 100%;
+    height: 45px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 7px;
+    background: #2e7d32;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.date-filter-card button:hover {
+    background: #256628;
+}
+
+
+/* ---------- Clear Button ---------- */
+
+.date-filter-card .clear-btn {
+    width: 100%;
+    height: 40px;
+    margin-top: 7px;
+    background: transparent;
+    color: #777;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.date-filter-card .clear-btn:hover {
+    color: #e53935;
+}
+
+
+/* Date helper text */
+
+.date-filter-card .help-text {
+    margin-top: 12px;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #777;
+}
+
+
+/* =========================================================
+   SEARCH + REPORTS ROW
+   ========================================================= */
+
+.dashboard-actions {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.action-card {
+    width: 100%;
+    min-height: 95px;
+    padding: 18px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+
+/* ---------- Search ---------- */
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.search-form input,
+.search-box {
+    flex: 1;
+    width: 100%;
+    height: 45px;
+    padding: 10px 14px;
+    border: 1px solid #d5d5d5;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-form input:focus,
+.search-box:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.10);
+}
+
+
+/* ---------- Search Button ---------- */
+
+.search-btn {
+    height: 45px;
+    min-width: 100px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    background: #2e7d32;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: #256628;
+}
+
+
+/* =========================================================
+   REPORTS
+   ========================================================= */
+
+.report-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.report-card h2 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.report-card p {
+    margin: 0;
+    font-size: 11px;
+    color: #888;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 18px;
+    background: #2e7d32;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.download-btn:hover {
+    background: #256628;
+}
+
+
+/* =========================================================
+   RECENT PREDICTIONS
+   ========================================================= */
+
+.predictions-section {
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+.predictions-section h2 {
+    margin: 0 0 5px;
+    font-size: 18px;
+}
+
+.predictions-section > p {
+    margin: 0 0 15px;
+    color: #888;
+    font-size: 11px;
+}
+
+
+/* ---------- Table ---------- */
+
+.prediction-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+.prediction-table th {
+    padding: 12px 10px;
+    background: #2e7d32;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.prediction-table th:first-child {
+    border-radius: 7px 0 0 0;
+}
+
+.prediction-table th:last-child {
+    border-radius: 0 7px 0 0;
+}
+
+.prediction-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 12px;
+    color: #444;
+}
+
+.prediction-table tbody tr:hover {
+    background: #f8fbf8;
+}
+
+
+/* ---------- Status ---------- */
+
+.status-healthy {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.status-diseased {
+    color: #e53935;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   BACK TO HOME
+   ========================================================= */
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    height: 42px;
+    padding: 0 18px;
+    background: #2e7d32;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-home:hover {
+    background: #256628;
+}
+
+
+/* =========================================================
+   RESPONSIVE - LAPTOP / SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .container {
+        width: 96%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .dashboard-charts {
+        grid-template-columns: 1.4fr 1.1fr 0.9fr;
+    }
+
+    .chart-container {
+        height: 230px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 950px) {
+
+    .stats-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-charts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .date-filter-card {
+        grid-column: span 2;
+    }
+
+    .dashboard-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 100%;
+        padding: 15px 10px 30px;
+    }
+
+    .container > h1 {
+        font-size: 24px;
+    }
+
+    .stats-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-charts {
+        grid-template-columns: 1fr;
+    }
+
+    .date-filter-card {
+        grid-column: span 1;
+    }
+
+    .chart-container {
+        height: 230px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form input,
+    .search-box,
+    .search-btn {
+        width: 100%;
+    }
+
+    .report-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .download-btn {
+        width: 100%;
+    }
+
+    .predictions-section {
+        padding: 12px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .stat-card,
+    .dashboard-stat-card {
+        padding: 15px;
+    }
+
+    .stat-icon,
+    .dashboard-stat-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .date-filter-card input[type="date"] {
+        height: 48px;
+        font-size: 14px;
+    }
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   DASHBOARD PAGE
+   ========================================================= */
+
+.dashboard-container,
+.dashboard-wrapper,
+.dashboard-page,
+main.dashboard {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 30px 3vw 40px !important;
+}
+
+
+/* Dashboard heading */
+
+.dashboard-container h1,
+.dashboard-wrapper h1,
+.dashboard-page h1 {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+
+/* Dashboard subtitle */
+
+.dashboard-container .subtitle,
+.dashboard-wrapper .subtitle,
+.dashboard-page .subtitle {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   DASHBOARD CARDS
+   ========================================================= */
+
+.dashboard-container .stats-grid,
+.dashboard-wrapper .stats-grid,
+.dashboard-page .stats-grid,
+.stats-grid {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+
+/* Individual statistic cards */
+
+.stat-card {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   DASHBOARD MAIN SECTION
+   ========================================================= */
+
+.dashboard-container .dashboard-grid,
+.dashboard-wrapper .dashboard-grid,
+.dashboard-page .dashboard-grid,
+.dashboard-grid {
+    width: 100%;
+    max-width: none;
+
+    display: grid;
+
+    /*
+       Disease Statistics = larger
+       Healthy vs Diseased = medium
+       Filter = smaller
+    */
+    grid-template-columns: 1.45fr 1fr 0.75fr;
+
+    gap: 18px;
+
+    align-items: stretch;
+
+    margin-bottom: 20px;
+}
+
+
+/* Dashboard panels */
+
+.dashboard-container .card,
+.dashboard-wrapper .card,
+.dashboard-page .card,
+.dashboard-grid .card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   CHART AREA
+   ========================================================= */
+
+.chart-container,
+.chart-box,
+canvas {
+    max-width: 100%;
+}
+
+.chart-container {
+    width: 100%;
+}
+
+
+/* Make charts fit their cards */
+
+.dashboard-grid canvas {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+
+/* =========================================================
+   SEARCH + REPORT SECTION
+   ========================================================= */
+
+.search-report-grid,
+.dashboard-search-grid,
+.search-section-wrapper {
+    width: 100%;
+    max-width: none;
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 18px;
+
+    margin-bottom: 20px;
+}
+
+
+/* Search card */
+
+.search-card {
+    width: 100%;
+}
+
+
+/* Report card */
+
+.report-card {
+    width: 100%;
+}
+
+
+/* =========================================================
+   SEARCH INPUT
+   ========================================================= */
+
+.search-card form,
+.search-section form {
+    width: 100%;
+}
+
+.search-card input,
+.search-section input {
+    width: 100%;
+    min-width: 0;
+}
+
+.search-card button,
+.search-section button {
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   RECENT PREDICTIONS
+   ========================================================= */
+
+.recent-predictions,
+.predictions-table-container,
+.dashboard-table-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 25px;
+}
+
+
+/* Table should use complete available width */
+
+.recent-predictions table,
+.predictions-table-container table,
+.dashboard-table-container table {
+    width: 100% !important;
+    max-width: none !important;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+
+/* =========================================================
+   PREDICTION HISTORY PAGE
+   ========================================================= */
+
+.history-container,
+.history-wrapper,
+.history-page,
+main.history {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+
+    padding: 30px 3vw 40px !important;
+}
+
+
+/* History heading */
+
+.history-container h1,
+.history-wrapper h1,
+.history-page h1 {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+
+/* History table */
+
+.history-container table,
+.history-wrapper table,
+.history-page table,
+.history-table {
+    width: 100% !important;
+    max-width: none !important;
+
+    border-collapse: collapse;
+
+    table-layout: auto;
+}
+
+
+/* History table wrapper */
+
+.history-container .table-container,
+.history-wrapper .table-container,
+.history-page .table-container,
+.history-table-container {
+    width: 100% !important;
+    max-width: none !important;
+
+    overflow-x: auto;
+}
+
+
+/* =========================================================
+   ADMIN-SIZE BACK TO HOME BUTTON
+   ========================================================= */
+
+.dashboard-container .back-home,
+.dashboard-wrapper .back-home,
+.history-container .back-home,
+.history-wrapper .back-home {
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   DATE FILTER
+   ========================================================= */
+
+.date-filter {
+    width: 100%;
+    max-width: none;
+}
+
+.date-filter input[type="date"] {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 12px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.date-filter button {
+    min-height: 42px;
+}
+
+
+/* =========================================================
+   LARGE SCREENS
+   ========================================================= */
+
+@media (min-width: 1400px) {
+
+    .dashboard-container,
+    .dashboard-wrapper,
+    .dashboard-page,
+    .history-container,
+    .history-wrapper,
+    .history-page {
+        padding-left: 4vw !important;
+        padding-right: 4vw !important;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1.5fr 1fr 0.8fr;
+    }
+}
+
+
+/* =========================================================
+   LAPTOP / MEDIUM SCREEN
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-grid .date-filter,
+    .date-filter {
+        grid-column: span 2;
+    }
+
+    .search-report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .dashboard-container,
+    .dashboard-wrapper,
+    .dashboard-page,
+    .history-container,
+    .history-wrapper,
+    .history-page {
+        padding: 20px 15px 30px !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-grid .date-filter,
+    .date-filter {
+        grid-column: auto;
+    }
+
+    .search-report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .history-container,
+    .history-wrapper,
+    .history-page {
+        overflow-x: auto;
+    }
+
+    .history-container table,
+    .history-wrapper table,
+    .history-page table {
+        min-width: 900px;
+    }
+}
+
+
+/* =========================================================
+   ADMIN DASHBOARD - PERFECT FULL SCREEN SPACING
+   ========================================================= */
+
+.admin-container,
+.admin-dashboard,
+.admin-page,
+main.admin-dashboard {
+    width: 100% !important;
+    max-width: none !important;
+
+    /* Top Right Bottom Left */
+    padding: 30px 35px 40px 35px !important;
+
+    margin: 0 !important;
+}
+
+
+/* Keep all sections inside the padded area */
+.admin-container > *,
+.admin-dashboard > *,
+.admin-page > * {
+    width: 100%;
+    max-width: none;
+}
+
+
+/* Admin statistics section */
+.admin-stats,
+.admin-dashboard .stats-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+
+/* Search sections */
+.admin-search,
+.admin-dashboard .search-section {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+
+/* Users and Predictions tables */
+.admin-table-container,
+.admin-dashboard .table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.admin-table-container table,
+.admin-dashboard .table-container table {
+    width: 100% !important;
+    border-collapse: collapse;
+}
+
+
+/* =========================================================
+   LARGE SCREEN
+   ========================================================= */
+
+@media (min-width: 1400px) {
+    .admin-container,
+    .admin-dashboard,
+    .admin-page,
+    main.admin-dashboard {
+        padding: 35px 50px 45px 50px !important;
+    }
+}
+
+
+/* =========================================================
+   LAPTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .admin-container,
+    .admin-dashboard,
+    .admin-page,
+    main.admin-dashboard {
+        padding: 25px 30px 35px 30px !important;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .admin-container,
+    .admin-dashboard,
+    .admin-page,
+    main.admin-dashboard {
+        padding: 20px 15px 30px 15px !important;
+    }
+
+    .admin-stats,
+    .admin-dashboard .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-user-info {
+    text-align: center;
+    margin: 25px auto 30px;
+}
+
+/* Admin name */
+.profile-user-info h2 {
+    margin: 0 0 5px;
+    text-align: center;
+}
+
+/* Email */
+.profile-user-info p {
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+/* User badge */
+.profile-user-info .user-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
 }

@@ -1,123 +1,991 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant AI - Dashboard</title>
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-<div class="container">
-    <h1>Dashboard</h1>
-    <div class="dashboard-cards">
-        <div class="card">
-            <h2>{{ total_predictions }}</h2>
-            <p>Total Predictions</p>
-        </div>
-        <div class="card healthy">
-            <h2>{{ healthy }}</h2>
-            <p>Healthy Plants</p>
-        </div>
-        <div class="card diseased">
-            <h2>{{ diseased }}</h2>
-            <p>Diseased Plants</p>
-        </div>
-    </div>
-    <h2>Disease Statistics</h2>
-    <div style="width:900px;max-width:100%;margin:auto;">
-        <canvas id="diseaseChart"></canvas>
-    </div>
-    <br><br>
-    <h2>Healthy vs Diseased</h2>
-    <div style="width:500px;max-width:100%;margin:auto;">
-        <canvas id="pieChart"></canvas>
-    </div>
-    <br>
-    <a href="/export-excel"
-    class="download-btn">
-    📥 Download Excel Report
-    </a>
-    <br><br>
-    <div class="top-actions">
-        <form action="/prediction-search" method="GET" class="action-box">
-            <input
-                type="text"
-                name="keyword"
-                class="search-box"
-                placeholder="Search Crop or Disease">
-            <button class="search-btn">
-                🔍 Search
-            </button>
-        </form>
-        <form action="/filter-date" method="GET" class="action-box">
-            <input
-                type="date"
-                name="date">
-            <button class="search-btn">
-                📅 Filter
-            </button>
-        </form>
-    </div>
-    <br>
-    <h2>Recent Predictions</h2>
-    <table class="prediction-table">
-        <tr>
-            <th>Date</th>
-            <th>Crop</th>
-            <th>Disease</th>
-            <th>Confidence</th>
-        </tr>
-        {% for row in predictions %}
-        <tr>
-            <td>{{ row[2] }}</td>
-            <td>{{ row[3] }}</td>
-            <td>{{ row[4] }}</td>
-            <td>{{ "%.2f"|format(row[5]) }}%</td>
-        </tr>
-        {% endfor %}
-    </table>
-    <br>
-    <a href="/" class="home-btn">Back to Home</a>
-</div>
-<script>
-    const ctx = document.getElementById('diseaseChart');
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: JSON.parse('{{ labels|tojson }}'),
-            datasets: [{
-                label: 'Disease Count',
-                data: JSON.parse('{{ values|tojson }}')
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    display: false
-                }
+
+    <style>
+        /* =========================
+           DASHBOARD
+        ========================= */
+
+        .dashboard-container {
+            width: 94%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        /* Header */
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-title h1 {
+            margin: 0;
+            font-size: 30px;
+            color: #263238;
+        }
+
+        .dashboard-title p {
+            margin-top: 5px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* =========================
+           TOP STAT CARDS
+        ========================= */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            min-height: 100px;
+
+            display: flex;
+            align-items: center;
+            gap: 18px;
+
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+        }
+
+        .users-icon,
+        .prediction-icon,
+        .healthy-icon {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .disease-icon {
+            background: #ffebee;
+            color: #e53935;
+        }
+
+        .stat-info h4 {
+            margin: 0 0 6px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .stat-info small {
+            display: block;
+            margin-top: 4px;
+            color: #888;
+        }
+
+        /* =========================
+           MIDDLE SECTION
+        ========================= */
+
+        .dashboard-middle {
+            display: grid;
+            grid-template-columns: 1.5fr 1.2fr 0.9fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            margin-bottom: 15px;
+        }
+
+        .card-title h2 {
+            margin: 0;
+            font-size: 17px;
+            color: #333;
+        }
+
+        .card-title p {
+            margin: 5px 0 0;
+            color: #888;
+            font-size: 12px;
+        }
+
+        /* Charts */
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 220px;
+        }
+
+        .chart-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* =========================
+           HEALTHY / DISEASED
+        ========================= */
+
+        .health-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .health-box {
+            padding: 15px;
+            border-radius: 8px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .health-box-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .healthy-box {
+            background: #eaf6ea;
+            color: #2e7d32;
+        }
+
+        .diseased-box {
+            background: #fff0f0;
+            color: #d32f2f;
+        }
+
+        .health-value {
+            font-weight: bold;
+        }
+
+        /* =========================
+           DATE FILTER
+        ========================= */
+
+        .date-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .date-filter label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .date-input {
+            width: 100%;
+            height: 48px;
+
+            padding: 0 12px;
+
+            border: 1px solid #ddd;
+            border-radius: 8px;
+
+            font-size: 15px;
+            box-sizing: border-box;
+
+            cursor: pointer;
+        }
+
+        .date-input:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46,125,50,0.12);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .filter-btn {
+            background: #2e7d32;
+            color: white;
+            flex: 1;
+        }
+
+        .clear-btn {
+            background: #eeeeee;
+            color: #555;
+        }
+
+        .filter-note {
+            font-size: 11px;
+            color: #777;
+        }
+
+        /* =========================
+           SEARCH + REPORT
+        ========================= */
+
+        .dashboard-actions {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            height: 45px;
+
+            border: 1px solid #ddd;
+            border-radius: 7px;
+
+            padding: 0 15px;
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2e7d32;
+        }
+
+        .search-btn {
+            background: #2e7d32;
+            color: white;
+            min-width: 100px;
+        }
+
+        .report-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .report-content p {
+            margin: 5px 0 0;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .download-btn {
+            background: #2e7d32;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        /* =========================
+           RECENT PREDICTIONS
+        ========================= */
+
+        .recent-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+
+            overflow-x: auto;
+        }
+
+        .prediction-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .prediction-table th {
+            background: #16801c;
+            color: white;
+
+            padding: 12px;
+            text-align: left;
+
+            font-size: 13px;
+        }
+
+        .prediction-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+
+            font-size: 13px;
+        }
+
+        .prediction-table tr:hover {
+            background: #fafafa;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #888;
+            padding: 25px !important;
+        }
+
+        /* =========================
+           BACK HOME
+        ========================= */
+
+        .back-home {
+            margin-top: 20px;
+        }
+
+        .back-home a {
+            display: inline-block;
+
+            background: #2e7d32;
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 18px;
+            border-radius: 7px;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-middle {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-actions {
+                grid-template-columns: 1fr;
             }
         }
-    });
-    const healthy = Number('{{ healthy }}');
-    const diseased = Number('{{ diseased }}');
-    new Chart(ctx, {
-        type: 'pie',
-        data: {
-            labels: ['Healthy', 'Diseased'],
-            datasets: [{
-                data: [healthy, diseased],
-                backgroundColor: [
-                    '#4CAF50',
-                    '#F44336'
-                ]
-            }]
-        },
-        options: {
-            responsive: true
+
+        @media (max-width: 600px) {
+
+            .dashboard-container {
+                width: 92%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+            }
         }
-    });
+    </style>
+</head>
+
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =========================
+         DASHBOARD HEADER
+    ========================== -->
+
+    <div class="dashboard-header">
+
+        <div class="dashboard-title">
+
+            <h1>🌿 Dashboard</h1>
+
+            <p>Overview of System Data & Predictions</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         STATISTICS CARDS
+    ========================== -->
+
+    <div class="stats-grid">
+
+        <!-- Registered Users -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon users-icon">
+                👥
+            </div>
+
+            <div class="stat-info">
+
+                <h4>Registered Users</h4>
+
+                <div class="stat-number">
+                    {{ total_users | default(0) }}
+                </div>
+
+                <small>↑ Registered users</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Predictions -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon prediction-icon">
+                📊
+            </div>
+
+            <div class="stat-info">
+
+                <h4>Total Predictions</h4>
+
+                <div class="stat-number">
+                    {{ total_predictions | default(0) }}
+                </div>
+
+                <small>↑ Total predictions</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- Healthy -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon healthy-icon">
+                🌿
+            </div>
+
+            <div class="stat-info">
+
+                <h4>Healthy</h4>
+
+                <div class="stat-number">
+                    {{ healthy_count | default(0) }}
+                </div>
+
+                <small>
+                    {{ healthy_percentage | default(0) }}%
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- Diseased -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon disease-icon">
+                🦠
+            </div>
+
+            <div class="stat-info">
+
+                <h4>Diseased</h4>
+
+                <div class="stat-number">
+                    {{ diseased_count | default(0) }}
+                </div>
+
+                <small>
+                    {{ diseased_percentage | default(0) }}%
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MIDDLE DASHBOARD
+    ========================== -->
+
+    <div class="dashboard-middle">
+
+
+        <!-- Disease Statistics -->
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+
+                <h2>⚙️ Disease Statistics</h2>
+
+                <p>Distribution of diseases detected</p>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="diseaseChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- Healthy vs Diseased -->
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+
+                <h2>🌿 Healthy vs Diseased</h2>
+
+                <p>Comparison of healthy and diseased plants</p>
+
+            </div>
+
+
+            <div class="health-summary">
+
+                <div class="health-box healthy-box">
+
+                    <div class="health-box-left">
+
+                        <span>🌿</span>
+
+                        <span>Healthy</span>
+
+                    </div>
+
+                    <span class="health-value">
+                        {{ healthy_percentage | default(0) }}%
+                    </span>
+
+                </div>
+
+
+                <div class="health-box diseased-box">
+
+                    <div class="health-box-left">
+
+                        <span>🦠</span>
+
+                        <span>Diseased</span>
+
+                    </div>
+
+                    <span class="health-value">
+                        {{ diseased_percentage | default(0) }}%
+                    </span>
+
+                </div>
+
+
+                <div class="chart-container">
+
+                    <canvas id="healthyChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Date Filter -->
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+
+                <h2>📅 Filter Predictions by Date</h2>
+
+                <p>Select a date to view predictions</p>
+
+            </div>
+
+
+            <form action="/filter-date"
+                  method="GET"
+                  class="date-filter">
+
+                <label for="date">
+                    Select Date
+                </label>
+
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    class="date-input"
+                    value="{{ selected_date | default('') }}"
+                >
+
+
+                <div class="filter-buttons">
+
+                    <button
+                        type="submit"
+                        class="btn filter-btn">
+                        🔍 Filter
+                    </button>
+
+                    <a
+                        href="/dashboard"
+                        class="btn clear-btn">
+                        ✕ Clear
+                    </a>
+
+                </div>
+
+
+                <div class="filter-note">
+
+                    💡 You can type a date or select one
+                    from the calendar.
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         SEARCH + REPORTS
+    ========================== -->
+
+    <div class="dashboard-actions">
+
+
+        <!-- Search -->
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+
+                <h2>🔍 Search Crop or Disease</h2>
+
+            </div>
+
+            <form
+                action="/prediction-search"
+                method="GET"
+                class="search-form">
+
+                <input
+                    type="text"
+                    name="keyword"
+                    class="search-input"
+                    placeholder="Enter crop or disease name..."
+                    value="{{ request.args.get('keyword', '') }}"
+                >
+
+                <button
+                    type="submit"
+                    class="btn search-btn">
+
+                    🔍 Search
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Reports -->
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+
+                <h2>📄 Reports</h2>
+
+            </div>
+
+            <div class="report-content">
+
+                <div>
+
+                    <p>
+                        Download prediction data
+                        as an Excel report.
+                    </p>
+
+                </div>
+
+                <a
+                    href="/download-report"
+                    class="download-btn">
+
+                    📥 Download Excel Report
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         RECENT PREDICTIONS
+    ========================== -->
+
+    <div class="recent-card">
+
+        <div class="card-title">
+
+            <h2>Recent Predictions</h2>
+
+            <p>Latest plant disease detection results</p>
+
+        </div>
+
+
+        <table class="prediction-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+                    <th>Crop</th>
+                    <th>Disease</th>
+                    <th>Confidence</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% if predictions %}
+
+                    {% for row in predictions %}
+
+                    <tr>
+
+                        <td>
+                            {{ row[2] }}
+                        </td>
+
+                        <td>
+                            {{ row[0] }}
+                        </td>
+
+                        <td>
+                            {{ row[1] }}
+                        </td>
+
+                        <td>
+                            {{ row[3] }}
+                        </td>
+
+                        <td>
+                            {% if 'healthy' in row[1]|lower %}
+                                Healthy
+                            {% else %}
+                                Diseased
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="/result">
+                                View
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="no-data">
+
+                            No predictions found.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- =========================
+         BACK HOME
+    ========================== -->
+
+    <div class="back-home">
+
+        <a href="/">
+            🏠 Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CHART JAVASCRIPT
+========================== -->
+<script>
+    /* --------------------------------
+       Healthy vs Diseased
+    -------------------------------- */
+    const healthyCount =
+        Number("{{ healthy_count | default(0) }}");
+    const diseasedCount =
+        Number("{{ diseased_count | default(0) }}");
+    const healthyCanvas =
+        document.getElementById("healthyChart");
+    if (healthyCanvas) {
+        new Chart(healthyCanvas, {
+            type: "doughnut",
+            data: {
+                labels: [
+                    "Healthy",
+                    "Diseased"
+                ],
+                datasets: [{
+                    data: [
+                        healthyCount,
+                        diseasedCount
+                    ],
+                    backgroundColor: [
+                        "#2e7d32",
+                        "#ef5350"
+                    ],
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        });
+    }
+    /* -------------------------------
+       Disease Statistics
+    -------------------------------- */
+    const diseaseLabels = JSON.parse('{{ disease_labels | default([]) | tojson | safe }}');
+    const diseaseValues = JSON.parse('{{ disease_values | default([]) | tojson | safe }}');
+    const diseaseCanvas =
+        document.getElementById("diseaseChart");
+    if (diseaseCanvas) {
+        new Chart(diseaseCanvas, {
+            type: "bar",
+            data: {
+                labels: diseaseLabels,
+                datasets: [{
+                    label: "Predictions",
+                    data: diseaseValues,
+                    backgroundColor: "#2e7d32",
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    }
 </script>
-<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
 </body>
 </html>
